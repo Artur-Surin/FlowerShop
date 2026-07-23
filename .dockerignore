@@ -1,0 +1,47 @@
+# Dependencies
+/node_modules
+/vendor
+
+# Compiles/builds
+/public/build
+
+# Environments/Secrets
+.env
+.env.backup
+.env.production
+*.key
+
+# Version control
+.git
+.github
+.gitignore
+.gitattributes
+
+# IDEs & System files
+.idea
+.vscode
+.DS_Store
+Thumbs.db
+
+# Laravel specific
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*.php
+/storage/logs/*.log
+/database/*.sqlite
+
+# Documentation and configs
+README.md
+CLAUDE.md
+/tests
+.claude
+.agents
+.editorconfig
+netlify.toml
+_config_temp
+fix_seeder.php
+update_images.cjs
+update_images.php
+scopes.png
+claude_guide.png
+commands.png
