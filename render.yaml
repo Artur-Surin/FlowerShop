@@ -11,7 +11,7 @@ services:
     name: flowershop
     plan: free
     runtime: docker
-    dockerFilePath: Dockerfile
+    dockerfilePath: ./Dockerfile
     dockerContext: .
     envVars:
       - key: APP_ENV
