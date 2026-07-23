@@ -9,8 +9,11 @@ RUN npm run build
 # Stage 2: Run the Laravel application
 FROM serversideup/php:8.3-fpm-nginx
 
-# Switch to root to perform installation and file copy
+# Switch to root to install required extensions and permissions
 USER root
+
+# Install required PHP extensions for Laravel, Filament & PostgreSQL
+RUN install-php-extensions intl zip bcmath pdo_pgsql
 
 # Copy application files
 COPY --chown=www-data:www-data . /var/www/html
@@ -21,12 +24,12 @@ COPY --from=frontend-builder --chown=www-data:www-data /app/public/build /var/ww
 # Set correct permissions
 RUN chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
-# Switch back to the unprivileged user www-data
+# Switch back to www-data for composer and runtime
 USER www-data
 
 # Install PHP dependencies
 WORKDIR /var/www/html
-RUN composer install --no-interaction --no-dev --optimize-autoloader --no-scripts
+RUN composer install --no-interaction --no-dev --optimize-autoloader --no-scripts --ignore-platform-reqs
 
 # Expose port 8080 (serversideup/php default for Nginx)
 EXPOSE 8080
